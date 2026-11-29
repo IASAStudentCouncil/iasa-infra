@@ -39,7 +39,9 @@ if [ -n "${TG_BOT_TOKEN:-}" ] && [ -n "${TG_CHAT_ID:-}" ]; then
 fi
 
 if [ -n "${DEPLOY_HOST:-}" ] && [ -n "$PORT" ]; then
-    known=$(ssh-keyscan -p "$PORT" "$DEPLOY_HOST" 2>/dev/null)
+    # ssh-keyscan у деяких версіях OpenSSH повертає ненульовий код, навіть знайшовши ключі,
+    # тож дивимось на вивід, а не на код повернення
+    known=$(ssh-keyscan -p "$PORT" "$DEPLOY_HOST" 2>/dev/null || true)
     [ -n "$known" ] || { echo "ssh-keyscan не достукався до $DEPLOY_HOST:$PORT — контейнер запущено?" >&2; exit 1; }
     printf '%s\n' "$known" | gh secret set DEPLOY_KNOWN_HOSTS --repo "$REPO"
     gh variable set DEPLOY_HOST --repo "$REPO" --body "$DEPLOY_HOST"
