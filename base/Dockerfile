@@ -9,7 +9,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        openssh-server supervisor git curl ca-certificates sudo tini tzdata less nano procps \
+        openssh-server supervisor git curl ca-certificates sudo tini tzdata less nano procps kitty-terminfo \
     && rm -rf /var/lib/apt/lists/* \
     && useradd --create-home --shell /bin/bash --uid 1000 deploy \
     && echo 'deploy ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/deploy \
